@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Comunicação em HTML</title>
+    </head>
+    <body>
+        <h1>Site Beta</h1>
+        <form name="form_mensagem">
+            Mensagem:<input type="text" name="mensagem"><br><br>
+            <input type="button" name="enviar" value="enviar mensagem">
+        </form>
+<script>
+    document.form_mensagem.enviar.onclick = function(){
+        mensagem = document.form_mensagem.mensagem.value;
+        //xml
+        var xmlStr = '<document><mensagem>' + mensagem + '</mensagem></document>';
+        alert(xmlStr);
+        var ajax = new XMLHttpRequest();
+        ajax.open("post","mundo.php",true);
+        ajax.onreadystatechange = function(){
+            if(ajax.readyState == 4 && ajax.status==200){
+                console.log("resposta:" + ajax.responseText);
+            }
+        }
+        ajax.setRequestHeader("Content-Type", "text/xml");
+        ajax.send(xmlStr);
+    }  
+</script>
+    </body>
+</html>
